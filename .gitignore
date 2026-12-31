@@ -1,0 +1,26 @@
+# Dependencies
+**/node_modules/
+
+# Next.js build & TypeScript caches
+**/.next/
+**/out/
+**/build/
+**/tsconfig.tsbuildinfo
+**/next-env.d.ts
+
+# Local environment files - NEVER COMMIT SECRETS
+**/.env
+**/.env.local
+**/.env*.local
+*.pem
+
+# Vercel & Supabase local state
+**/.vercel
+**/supabase/.temp
+**/coverage
+
+# OS & logs
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

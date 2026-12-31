@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "react": {
+      "source": "Pythoughts-labs/react-frontend-skills",
+      "sourceType": "github",
+      "skillPath": "skills/react/SKILL.md",
+      "computedHash": "9a8fe87b883c215de3d48376fe9937a32ab89754b05ff749ba586de01d24394f"
+    }
+  }
+}

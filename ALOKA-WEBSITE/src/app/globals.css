@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 5 5 5;
+  --foreground: 255 255 255;
+  --card: 23 23 23;
+  --border: 51 51 51;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  font-family: 'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background-color: #050505;
+  color: #FFFFFF;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  *,
+  *::before,
+  *::after {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select,
+  [contenteditable]:not([contenteditable="false"]),
+  [contenteditable]:not([contenteditable="false"]) * {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glassmorphism utility classes — strict monochrome */
+.glass-panel {
+  background: rgba(23, 23, 23, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-elevated {
+  background: rgba(32, 32, 32, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.95);
+}
+
+.glass-nav {
+  background: rgba(5, 5, 5, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Background monochrome glow */
+.ambient-glow-white {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 65%);
+}
+
+.ambient-glow-silver {
+  background: radial-gradient(circle at 50% 50%, rgba(212, 212, 212, 0.05) 0%, transparent 60%);
+}
+
+.ambient-glow-charcoal {
+  background: radial-gradient(circle at 50% 50%, rgba(40, 40, 40, 0.4) 0%, transparent 70%);
+}
+
+/* Curved horizon highlight */
+.horizon-arc {
+  background: radial-gradient(ellipse 80% 50% at 50% 120%, rgba(255, 255, 255, 0.15), transparent);
+}
+
+/* ============================================================================
+   ALOKA TECHNOLOGIES — Global Style 9 Luxury Pill Design System
+   Translucent smoked-black capsule, metallic silver border, soft white edge
+   illumination, refined uppercase spacing, and subtle hover illumination.
+   ============================================================================ */
+@layer components {
+  .luxury-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, rgba(16, 18, 22, 0.86) 0%, rgba(5, 6, 8, 0.92) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+      0 0 16px rgba(255, 255, 255, 0.06),
+      0 6px 20px rgba(0, 0, 0, 0.60);
+    color: rgba(248, 250, 252, 0.94);
+    transition:
+      border-color 260ms ease-out,
+      box-shadow 260ms ease-out,
+      background 260ms ease-out,
+      color 200ms ease-out;
+  }
+
+  .luxury-pill::before,
+  .luxury-pill::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    border-radius: 9999px;
+    transition: opacity 260ms ease-out, width 260ms ease-out, box-shadow 260ms ease-out;
+  }
+
+  /* Soft top metallic rim illumination glint */
+  .luxury-pill::before {
+    top: -1px;
+    width: 48%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(226, 232, 240, 0.45) 26%,
+      rgba(255, 255, 255, 0.96) 50%,
+      rgba(226, 232, 240, 0.45) 74%,
+      transparent 100%
+    );
+    box-shadow: 0 0 7px 0.5px rgba(255, 255, 255, 0.48);
+    opacity: 0.92;
+  }
+
+  /* Soft bottom metallic rim illumination glint */
+  .luxury-pill::after {
+    bottom: -1px;
+    width: 42%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(226, 232, 240, 0.35) 28%,
+      rgba(255, 255, 255, 0.82) 50%,
+      rgba(226, 232, 240, 0.35) 72%,
+      transparent 100%
+    );
+    box-shadow: 0 0 6px 0.5px rgba(255, 255, 255, 0.32);
+    opacity: 0.85;
+  }
+
+  .luxury-pill:hover {
+    border-color: rgba(255, 255, 255, 0.44);
+    background: linear-gradient(180deg, rgba(24, 27, 34, 0.90) 0%, rgba(8, 10, 14, 0.95) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.32),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+      0 0 22px rgba(255, 255, 255, 0.14),
+      0 8px 24px rgba(0, 0, 0, 0.68);
+    color: #ffffff;
+  }
+
+  .luxury-pill:hover::before {
+    width: 60%;
+    opacity: 1;
+    box-shadow: 0 0 10px 1px rgba(255, 255, 255, 0.62);
+  }
+
+  .luxury-pill:hover::after {
+    width: 52%;
+    opacity: 1;
+    box-shadow: 0 0 9px 1px rgba(255, 255, 255, 0.44);
+  }
+
+  .luxury-pill.luxury-pill-active {
+    border-color: rgba(255, 255, 255, 0.80);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 232, 240, 0.92) 100%);
+    color: #050505 !important;
+    transition: border-color 220ms ease-out, box-shadow 220ms ease-out;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 0 22px rgba(255, 255, 255, 0.28),
+      0 6px 18px rgba(0, 0, 0, 0.55);
+  }
+
+  .luxury-pill.luxury-pill-active:hover {
+    border-color: #ffffff;
+    background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
+    color: #050505 !important;
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 0 26px rgba(255, 255, 255, 0.36),
+      0 8px 22px rgba(0, 0, 0, 0.6);
+  }
+
+  .luxury-pill-filter {
+    transition: border-color 220ms ease-out, box-shadow 220ms ease-out;
+  }
+
+  .luxury-pill-divider {
+    width: 1px;
+    height: 13px;
+    flex-shrink: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.52) 22%,
+      rgba(255, 255, 255, 0.52) 78%,
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-pill,
+  .luxury-pill::before,
+  .luxury-pill::after {
+    transition: none;
+  }
+}

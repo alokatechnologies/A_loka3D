@@ -1,0 +1,39 @@
+@keyframes heroFadeRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.heroReveal {
+  animation: heroFadeRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.heroRevealDelay1 {
+  animation-delay: 80ms;
+}
+
+.heroRevealDelay2 {
+  animation-delay: 160ms;
+}
+
+.heroRevealDelay3 {
+  animation-delay: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroReveal,
+  .heroRevealDelay1,
+  .heroRevealDelay2,
+  .heroRevealDelay3 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}

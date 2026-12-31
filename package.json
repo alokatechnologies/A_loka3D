@@ -1,0 +1,14 @@
+{
+  "name": "aloka-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ALOKA Workspace root proxy to ALOKA-WEBSITE",
+  "scripts": {
+    "dev": "cd ALOKA-WEBSITE && npm run dev",
+    "build": "cd ALOKA-WEBSITE && npm run build",
+    "start": "cd ALOKA-WEBSITE && npm run start",
+    "test": "cd ALOKA-WEBSITE && npm run test",
+    "typecheck": "cd ALOKA-WEBSITE && npm run typecheck"
+  }
+}
+
